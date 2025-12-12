@@ -78,11 +78,9 @@
             0% {
                 transform: scale(1);
             }
-
             50% {
                 transform: scale(1.1);
             }
-
             100% {
                 transform: scale(1);
             }
@@ -141,6 +139,7 @@
         }
 
         .hero-content {
+            flex: 1;
             max-width: 600px;
         }
 
@@ -161,7 +160,6 @@
                 opacity: 0;
                 transform: translateY(-20px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -188,6 +186,7 @@
             display: flex;
             gap: 1rem;
             flex-wrap: wrap;
+            margin-bottom: 2rem;
         }
 
         .btn {
@@ -231,6 +230,7 @@
             display: flex;
             gap: 2rem;
             margin-top: 3rem;
+            flex-wrap: wrap;
         }
 
         .stat-item {
@@ -256,44 +256,56 @@
             align-items: center;
         }
 
-        .code-animation {
+        .profile-photo-container {
             position: relative;
-            width: 400px;
-            height: 400px;
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
             box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
             animation: float 6s ease-in-out infinite;
         }
 
         @keyframes float {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: translateY(0);
             }
-
             50% {
                 transform: translateY(-20px);
             }
         }
 
-        .code-animation::before {
-            content: '';
+        .photo-badge {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50%" y="50%" font-family="monospace" font-size="14" fill="rgba(255,255,255,0.1)" text-anchor="middle" dominant-baseline="middle">&lt;?php\nclass Developer {\n  private $skills = ["PHP", "Laravel", "MySQL"];\n  public function build() {\n    return "Amazing Apps";\n  }\n}</text></svg>');
-            opacity: 0.3;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .code-animation i {
-            font-size: 8rem;
+        .avatar-fallback {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: white;
-            opacity: 0.8;
+            font-size: 4rem;
+            font-weight: bold;
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
         }
 
         /* Sections */
@@ -332,7 +344,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
-            align-items: center;
+            align-items: start;
         }
 
         .about-content h3 {
@@ -343,7 +355,7 @@
 
         .about-text {
             color: var(--gray);
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .info-grid {
@@ -368,6 +380,7 @@
             align-items: center;
             justify-content: center;
             color: white;
+            flex-shrink: 0;
         }
 
         .info-content h4 {
@@ -427,6 +440,7 @@
             font-size: 0.9rem;
             font-weight: 500;
             transition: all 0.3s;
+            display: inline-block;
         }
 
         .skill-tag:hover {
@@ -489,6 +503,7 @@
             color: var(--gray);
             margin-bottom: 1.5rem;
             font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         .project-tech {
@@ -602,6 +617,7 @@
         .timeline-description {
             color: var(--gray);
             font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         /* Contact Section */
@@ -642,6 +658,7 @@
             justify-content: center;
             color: white;
             font-size: 1.2rem;
+            flex-shrink: 0;
         }
 
         .contact-details h4 {
@@ -653,6 +670,7 @@
         .contact-details p {
             font-weight: 600;
             color: var(--dark);
+            word-break: break-all;
         }
 
         .contact-form {
@@ -715,6 +733,7 @@
         .footer-description {
             color: #94a3b8;
             margin-bottom: 1.5rem;
+            line-height: 1.6;
         }
 
         .social-links {
@@ -752,6 +771,9 @@
 
         .footer-links li {
             margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .footer-links a {
@@ -778,6 +800,7 @@
                 flex-direction: column;
                 text-align: center;
                 padding-top: 120px;
+                gap: 3rem;
             }
 
             .hero-content {
@@ -785,12 +808,16 @@
             }
 
             .hero-image {
-                margin-top: 3rem;
+                margin-top: 0;
             }
 
-            .code-animation {
-                width: 300px;
-                height: 300px;
+            .profile-photo {
+                max-width: 350px;
+            }
+
+            .avatar-fallback {
+                width: 350px;
+                height: 350px;
             }
 
             .about-grid {
@@ -849,6 +876,18 @@
             .projects-grid {
                 grid-template-columns: 1fr;
             }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
         }
 
         @media (max-width: 480px) {
@@ -857,11 +896,7 @@
             }
 
             .section-title {
-                font-size: 2rem;
-            }
-
-            .cta-buttons {
-                justify-content: center;
+                font-size: 1.8rem;
             }
 
             .btn {
@@ -869,8 +904,28 @@
                 justify-content: center;
             }
 
-            .info-grid {
-                grid-template-columns: 1fr;
+            .profile-photo {
+                max-width: 300px;
+            }
+
+            .avatar-fallback {
+                width: 300px;
+                height: 300px;
+                font-size: 3rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat-item {
+                width: 100%;
+            }
+
+            .project-stats {
+                flex-direction: column;
+                gap: 1rem;
             }
         }
     </style>
@@ -898,68 +953,62 @@
                 </div>
             </nav>
         </div>
-    </header><!-- Hero Section -->
+    </header>
+
     <!-- Hero Section -->
-<section id="home" class="hero">
-    <div class="container">
-        <div class="hero-content">
-            <span class="hero-badge">Backend Developer (Fresher)</span>
-            <h1>Building Robust Backend Systems with PHP & Laravel</h1>
-            <p class="hero-description">
-                Entry-level Backend Developer specializing in PHP, MySQL, and Laravel. 
-                Experienced in building CRUD applications, REST APIs, and implementing MVC architecture.
-                Passionate about clean code, database optimization, and scalable solutions.
-            </p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">
-                    <i class="fas fa-eye"></i> View Projects
-                </a>
-                <a href="#contact" class="btn btn-outline">
-                    <i class="fas fa-paper-plane"></i> Contact Me
-                </a>
-                <a href="JAYACHANDRAN J-JAYARAMAN.pdf" class="btn btn-outline" download>
-                    <i class="fas fa-download"></i> Download Resume
-                </a>
+    <section id="home" class="hero">
+        <div class="container" style="display: flex; align-items: center; gap: 4rem;">
+            <div class="hero-content">
+                <span class="hero-badge">Backend Developer (Fresher)</span>
+                <h1>Building Robust Backend Systems with PHP & Laravel</h1>
+                <p class="hero-description">
+                    Entry-level Backend Developer specializing in PHP, MySQL, and Laravel.
+                    Experienced in building CRUD applications, REST APIs, and implementing MVC architecture.
+                    Passionate about clean code, database optimization, and scalable solutions.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-eye"></i> View Projects
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-paper-plane"></i> Contact Me
+                    </a>
+                    <a href="JAYACHANDRAN J-JAYARAMAN.pdf" class="btn btn-outline" download>
+                        <i class="fas fa-download"></i> Download Resume
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="4">0</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="15">0</span>
+                        <span class="stat-label">Bugs Fixed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="30">0</span>
+                        <span class="stat-label">% Performance Gain</span>
+                    </div>
+                </div>
             </div>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-number" data-count="4">0</span>
-                    <span class="stat-label">Projects</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number" data-count="15">0</span>
-                    <span class="stat-label">Bugs Fixed</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number" data-count="30">0</span>
-                    <span class="stat-label">% Performance Gain</span>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Hero Image Section with Your Photo -->
-        <div class="hero-image">
-            <div class="profile-photo-container">
-                 <img src="my picture.jpg" 
-             alt="Jayachandran J - PHP Laravel Developer" 
-             class="profile-photo"
-             id="profileImage"
-             style="width: 100%; max-width: 400px; height: auto; border-radius: 15px;"
-             onerror="showFallbackAvatar()">
-                
-                <!-- Fallback avatar -->
-                <div class="avatar-fallback" id="fallbackAvatar" style="display: none;">
-                    JJ
-                </div>
-                
-                <div class="photo-badge">
-                    <i class="fas fa-code"></i>
-                    <span>PHP & Laravel</span>
+
+            <!-- Hero Image Section with Your Photo -->
+            <div class="hero-image">
+                <div class="profile-photo-container">
+                    <img src="my picture.jpg" alt="Jayachandran J - PHP Laravel Developer" class="profile-photo"
+                        id="profileImage" onerror="showFallbackAvatar()">
+                    <div class="avatar-fallback" id="fallbackAvatar" style="display: none;">
+                        JJ
+                    </div>
+                    <div class="photo-badge">
+                        <i class="fas fa-code"></i>
+                        <span>PHP & Laravel</span>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <!-- About Section -->
     <section id="about" class="about">
@@ -975,15 +1024,16 @@
                 <div class="about-content">
                     <h3>Professional Summary</h3>
                     <p class="about-text">
-                        Entry-level Backend Developer with hands-on experience in PHP, MySQL, and Laravel fundamentals.
-                        Skilled in building CRUD applications, implementing authentication, managing sessions, and
-                        developing REST-style API features.
+                        Entry-level Backend Developer skilled in PHP, Laravel, MySQL, and Python. Experienced in
+                        building CRUD applications, authentication systems, session handling, and REST-style APIs.
                     </p>
                     <p class="about-text">
-                        Strong understanding of MVC architecture, database design, and query optimization.
-                        Experienced in debugging, unit testing, and following clean coding and Git-based workflows.
-                        Seeking a backend development role to apply and expand skills in modern PHP frameworks.
+                        Strong understanding of MVC architecture, database design, and performance optimization.
+                        Proficient in debugging, unit testing, and writing clean, maintainable code using Git workflows.
+                        Seeking a backend development role to apply and enhance skills in modern PHP and Python
+                        projects.
                     </p>
+
                     <div class="info-grid">
                         <div class="info-item">
                             <div class="info-icon">
@@ -1031,10 +1081,9 @@
                         <span class="skill-tag">Database Design & Optimization</span>
                         <span class="skill-tag">Problem Solving & Debugging</span>
                         <span class="skill-tag">Cross-functional Collaboration</span>
-                        <span class="skill-tag">Unit Testing</span>
-                        <span class="skill-tag">MVC Architecture</span>
-                        <span class="skill-tag">Git Workflow</span>
+                        <span class="skill-tag">Fast Learner</span>
                     </div>
+
                     <h3 style="margin-top: 2rem;">Hobbies & Interests</h3>
                     <div class="skills-list">
                         <span class="skill-tag">Continuous Learning</span>
@@ -1064,6 +1113,7 @@
                     <div class="skills-list">
                         <span class="skill-tag">PHP</span>
                         <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">Python</span>
                         <span class="skill-tag">REST APIs</span>
                         <span class="skill-tag">MVC Architecture</span>
                         <span class="skill-tag">OOP</span>
@@ -1077,6 +1127,8 @@
                         <span class="skill-tag">MySQL</span>
                         <span class="skill-tag">Query Optimization</span>
                         <span class="skill-tag">Stored Procedures</span>
+                        <span class="skill-tag">DDL & DML</span>
+                        <span class="skill-tag">Joins & Indexing</span>
                         <span class="skill-tag">Git</span>
                         <span class="skill-tag">GitHub</span>
                         <span class="skill-tag">VS Code</span>
@@ -1199,6 +1251,37 @@
                             <div class="project-stat">
                                 <i class="fas fa-mobile-alt"></i>
                                 <span>Responsive Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Python Chatbot with Calculator</h3>
+                        <p class="project-description">
+                            A command-line Python chatbot capable of answering basic queries and performing 
+                            arithmetic operations. Includes robust error handling, command validation, and a 
+                            menu-driven interface to ensure smooth user interaction.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Basic NLP</span>
+                            <span class="tech-tag">CLI App</span>
+                            <span class="tech-tag">Error Handling</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <i class="fas fa-cog"></i>
+                                <span>Menu-based Interface</span>
+                            </div>
+                            <div class="project-stat">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Validated Inputs</span>
                             </div>
                         </div>
                     </div>
@@ -1363,13 +1446,13 @@
                     </div>
                 </div>
                 <div class="footer-section">
-                    <h4 style="color: white;">Quick Links</h4>
+                    <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#home" style="color: #94a3b8; text-decoration: none;">Home</a></li>
-                        <li><a href="#about" style="color: #94a3b8; text-decoration: none;">About</a></li>
-                        <li><a href="#skills" style="color: #94a3b8; text-decoration: none;">Skills</a></li>
-                        <li><a href="#projects" style="color: #94a3b8; text-decoration: none;">Projects</a></li>
-                        <li><a href="#experience" style="color: #94a3b8; text-decoration: none;">Experience</a></li>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#experience">Experience</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -1468,7 +1551,7 @@
             });
         };
 
-        // Start counters when skills section is in view
+        // Start counters when hero section is in view
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1487,7 +1570,7 @@
 
             // Get form data
             const formData = new FormData(this);
-            const name = formData.get('name') || 'User';
+            const name = this.querySelector('input[type="text"]').value || 'User';
 
             // Show success message
             alert(`Thank you for your message, ${name}! I will get back to you soon.`);
@@ -1496,8 +1579,29 @@
             this.reset();
         });
 
+        // Image fallback function
+        function showFallbackAvatar() {
+            const profileImage = document.getElementById('profileImage');
+            const fallbackAvatar = document.getElementById('fallbackAvatar');
+            
+            if (profileImage) {
+                profileImage.style.display = 'none';
+            }
+            if (fallbackAvatar) {
+                fallbackAvatar.style.display = 'flex';
+            }
+        }
+
+        // Check if image loads successfully
+        window.addEventListener('load', function() {
+            const profileImage = document.getElementById('profileImage');
+            if (profileImage && profileImage.naturalWidth === 0) {
+                showFallbackAvatar();
+            }
+        });
+
         // Add animation to elements on scroll
-        const animatedElements = document.querySelectorAll('.skill-card, .project-card, .timeline-content');
+        const animatedElements = document.querySelectorAll('.skill-card, .project-card, .timeline-content, .contact-item');
 
         const elementObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
